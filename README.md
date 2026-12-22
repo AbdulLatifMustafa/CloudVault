@@ -23,9 +23,6 @@
 
 All metadata lives locally in SQLite (with WAL-safe backups and read-only diagnostics), credentials are protected with Windows DPAPI, and files can be encrypted client-side with streaming **AES-256-GCM** before leaving your PC.
 
-> [!NOTE]
-> This repository is strictly **source-code only**. Precompiled binaries (`.exe`, `.dll`, `.exe.gz`), local databases (`.db`, `.sqlite`), runtime folders (`Data/`, `SQL/`, `Log/`), and secrets are excluded via [`.gitignore`](.gitignore).
-
 ---
 
 ## Key Features

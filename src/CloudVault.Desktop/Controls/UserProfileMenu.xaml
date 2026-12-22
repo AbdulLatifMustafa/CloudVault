@@ -1,0 +1,57 @@
+<UserControl x:Class="CloudVault.Desktop.Controls.UserProfileMenu"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CloudVault.Desktop.Controls"
+             xmlns:m="clr-namespace:CloudVault.Desktop.Models"
+             Visibility="{Binding IsProfileMenuOpen, Converter={StaticResource BoolToVis}}">
+    <Border Width="264" Background="{DynamicResource ElevatedSurfaceBrush}"
+            BorderBrush="{DynamicResource BorderBrushTheme}" BorderThickness="1"
+            CornerRadius="12" Padding="14">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <Border Width="40" Height="40" CornerRadius="99" Background="{DynamicResource AccentBrush}" Margin="0,0,11,0" FlowDirection="LeftToRight">
+                    <TextBlock Text="{Binding CurrentUserInitials}" Foreground="{DynamicResource OnAccentBrush}" FontSize="14" FontWeight="Bold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding CurrentUserName}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{Binding CurrentUserEmail}" FlowDirection="LeftToRight" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    <TextBlock Text="{Binding CurrentUserRole}" FontSize="10.5" Foreground="{DynamicResource AccentBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock Text="{DynamicResource Str_StorageQuota}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding TotalStorageLabel}" FlowDirection="LeftToRight" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right"/>
+                    </DockPanel>
+                    <ProgressBar Style="{StaticResource ModernProgressBar}" FlowDirection="LeftToRight" Value="{Binding UsagePercent, Mode=OneWay}" Maximum="100" Height="5" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Padding="9,7"
+                    Command="{Binding NavigateCommand}" CommandParameter="{x:Static m:NavigationSection.Settings}">
+                <StackPanel Orientation="Horizontal">
+                    <c:LucideIcon IconKey="IconSettings" Width="14" Height="14" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,10,0"/>
+                    <TextBlock Text="{DynamicResource Str_AccountSettings}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Padding="9,7"
+                    Command="{Binding NavigateCommand}" CommandParameter="{x:Static m:NavigationSection.Devices}">
+                <StackPanel Orientation="Horizontal">
+                    <c:LucideIcon IconKey="IconLaptop" Width="14" Height="14" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,10,0"/>
+                    <TextBlock Text="{DynamicResource Str_ConnectedDevices}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                </StackPanel>
+            </Button>
+            <Separator Margin="0,6"/>
+            <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Padding="9,7"
+                    Command="{Binding LogoutCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <c:LucideIcon IconKey="IconLogOut" Width="14" Height="14" Foreground="{DynamicResource DangerBrush}" Margin="0,0,10,0"/>
+                    <TextBlock Text="{DynamicResource Str_SignOut}" Foreground="{DynamicResource DangerBrush}" FontWeight="Medium"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Border>
+</UserControl>

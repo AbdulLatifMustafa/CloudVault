@@ -1,0 +1,27 @@
+<UserControl x:Class="CloudVault.Desktop.Controls.PromptDialog"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Visibility="{Binding IsPromptOpen, Converter={StaticResource BoolToVis}}">
+    <Grid Background="{DynamicResource OverlayBackdropBrush}">
+        <Border Background="{DynamicResource ElevatedSurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushTheme}"
+                BorderThickness="1" CornerRadius="14" Padding="24"
+                Width="410" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="{Binding PromptTitle}" FontSize="17" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <TextBlock Text="{Binding PromptLabel}" FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,12,0,6"/>
+                <TextBox Style="{StaticResource ModernTextBox}"
+                         Text="{Binding PromptValue, UpdateSourceTrigger=PropertyChanged}"
+                         Margin="0,0,0,20"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="{DynamicResource Str_Cancel}" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding PromptModalCancelCommand}" Margin="0,0,8,0"/>
+                    <Button Content="{Binding PromptConfirmText}" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding PromptModalAcceptCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

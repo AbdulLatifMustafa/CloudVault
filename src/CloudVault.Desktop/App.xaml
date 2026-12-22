@@ -1,0 +1,27 @@
+﻿<Application x:Class="CloudVault.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:CloudVault.Desktop.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/DarkTheme.xaml"/>
+                <ResourceDictionary Source="Themes/Typography.xaml"/>
+                <ResourceDictionary Source="Themes/LayoutResources.xaml"/>
+                <ResourceDictionary Source="Themes/DirectionalStyles.xaml"/>
+                <ResourceDictionary Source="Themes/AppIcons.xaml"/>
+                <ResourceDictionary Source="Themes/Controls.xaml"/>
+                <ResourceDictionary Source="Localization/Strings.en-US.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+            <conv:NullToVisibilityConverter x:Key="NullToVis"/>
+            <conv:HexToBrushConverter x:Key="HexToBrush"/>
+            <conv:HexToSoftBrushConverter x:Key="HexToSoftBrush"/>
+            <conv:CountToVisibilityConverter x:Key="CountToVis"/>
+            <conv:EnumEqualsConverter x:Key="EnumEq"/>
+            <conv:EnumToVisibilityConverter x:Key="EnumToVis"/>
+            <conv:InverseBoolConverter x:Key="InvBool"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

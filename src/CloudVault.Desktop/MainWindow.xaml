@@ -1,0 +1,92 @@
+﻿<Window x:Class="CloudVault.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:CloudVault.Desktop.Controls"
+        xmlns:v="clr-namespace:CloudVault.Desktop.Views"
+        Title="CloudVault"
+        Icon="pack://application:,,,/Assets/Artwork/CloudVault.ico"
+        Width="1360" Height="820"
+        MinWidth="880" MinHeight="600"
+        WindowState="Maximized"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        ResizeMode="CanResizeWithGrip"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{StaticResource AppFont}"
+        FlowDirection="{Binding CurrentFlowDirection}"
+        AllowDrop="True"
+        Drop="Window_Drop"
+        DragOver="Window_DragOver"
+        SizeChanged="Window_SizeChanged">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" CornerRadius="10" GlassFrameThickness="0" ResizeBorderThickness="6"/>
+    </WindowChrome.WindowChrome>
+
+    <Border x:Name="RootBorder" BorderBrush="{DynamicResource BorderBrushTheme}" BorderThickness="1" Background="{DynamicResource AppBgBrush}">
+        <Grid>
+            <v:LoginView Visibility="{Binding IsAuthenticated, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+
+            <Grid Visibility="{Binding IsAuthenticated, Converter={StaticResource BoolToVis}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <c:AppSidebar Grid.Column="0"/>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <c:AppHeader Grid.Row="0"/>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0">
+                            <v:DashboardView Visibility="{Binding IsOverviewVisible, Converter={StaticResource BoolToVis}}"/>
+                            <v:ExplorerView Visibility="{Binding IsExplorerVisible, Converter={StaticResource BoolToVis}}"/>
+                            <v:TransferCenterView Visibility="{Binding IsTransfersVisible, Converter={StaticResource BoolToVis}}"/>
+                            <v:StorageView Visibility="{Binding IsStorageVisible, Converter={StaticResource BoolToVis}}"/>
+                            <v:SecondaryViews/>
+                            <v:SettingsPanel Visibility="{Binding IsSettingsVisible, Converter={StaticResource BoolToVis}}"/>
+                        </Grid>
+
+                        <c:FileInspectorPanel Grid.Column="1"/>
+                    </Grid>
+
+                    <Border Grid.Row="2" Height="26" Background="{DynamicResource SidebarBgBrush}"
+                            BorderBrush="{DynamicResource SeparatorBrush}" BorderThickness="0,1,0,0" Padding="14,0">
+                        <DockPanel>
+                            <TextBlock Text="{Binding StatusMessage}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                <Ellipse Width="6" Height="6" Fill="{DynamicResource SuccessBrush}" Margin="0,0,6,0"/>
+                                <TextBlock Text="{Binding ActiveProviderBadgeLabel}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <c:UserProfileMenu Grid.Column="0" Grid.ColumnSpan="2"
+                                   HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                   Margin="12,0,12,72"/>
+            </Grid>
+
+            <c:AppLockOverlay/>
+            <c:ConfirmationDialog/>
+            <c:PromptDialog/>
+            <c:ErrorDialog/>
+            <c:TransferPopupPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="22,0,22,42"/>
+            <c:NotificationToast HorizontalAlignment="Right" VerticalAlignment="Top" Margin="22,64,22,0"/>
+        </Grid>
+    </Border>
+</Window>

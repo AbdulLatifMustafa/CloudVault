@@ -1,0 +1,84 @@
+<UserControl x:Class="CloudVault.Desktop.Controls.FileItemCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CloudVault.Desktop.Controls">
+    <Border x:Name="CardRoot" Width="178" Margin="0,0,12,12" Padding="13" CornerRadius="11"
+            Cursor="Hand" MouseLeftButtonDown="Card_Click">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource HoverRowBrush}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushTheme}"/>
+                    </Trigger>
+                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource SelectedRowBrush}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <Border.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="{DynamicResource Str_Download}" Click="MenuDownload_Click"/>
+                <MenuItem Header="{DynamicResource Str_StreamMediaNowBtn}" Click="MenuStream_Click"/>
+                <MenuItem Header="{DynamicResource Str_CreateSmartShareBtn}" Click="MenuSmartShare_Click"/>
+                <MenuItem Header="{DynamicResource Str_ShareViaBot}" Click="MenuShare_Click"/>
+                <MenuItem Header="{DynamicResource Str_PreviewAndDetails}" Click="MenuDetails_Click"/>
+                <MenuItem Header="{DynamicResource Str_ToggleFavorite}" Click="MenuFavorite_Click"/>
+                <MenuItem Header="{DynamicResource Str_Rename}" Click="MenuRename_Click"/>
+                <MenuItem Header="Copy SHA-256" Click="MenuCopy_Click"/>
+                <Separator/>
+                <MenuItem Header="{DynamicResource Str_Delete}" Click="MenuDelete_Click" Foreground="{DynamicResource DangerBrush}"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <StackPanel>
+            <DockPanel Margin="0,0,0,10">
+                <Border Width="40" Height="40" CornerRadius="9" FlowDirection="LeftToRight">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource SecondarySurfaceBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsFolder}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <c:LucideIcon IconKey="{Binding IconKey}" Width="20" Height="20">
+                        <c:LucideIcon.Style>
+                            <Style TargetType="c:LucideIcon">
+                                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsFolder}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </c:LucideIcon.Style>
+                    </c:LucideIcon>
+                </Border>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <c:LucideIcon IconKey="IconLock" Width="11" Height="11" Foreground="{DynamicResource TextMutedBrush}"
+                                  Margin="0,0,4,0" Visibility="{Binding IsEncrypted, Converter={StaticResource BoolToVis}}"/>
+                    <c:LucideIcon IconKey="IconStar" Width="12" Height="12" Foreground="{DynamicResource WarningBrush}"
+                                  Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVis}}"/>
+                </StackPanel>
+            </DockPanel>
+
+            <TextBlock Text="{Binding Name}" FlowDirection="LeftToRight" FontSize="12.5" FontWeight="Medium"
+                       Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"
+                       ToolTip="{Binding Name}"/>
+            <DockPanel Margin="0,4,0,0">
+                <TextBlock Text="{Binding FormattedSize}" FlowDirection="LeftToRight" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding OwnerLabel}" FontSize="10.5"
+                           Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right"/>
+            </DockPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\CloudVault.Domain\CloudVault.Domain.csproj" />
+    <ProjectReference Include="..\CloudVault.Application\CloudVault.Application.csproj" />
+    <ProjectReference Include="..\CloudVault.Infrastructure\CloudVault.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Artwork\*.png" />
+    <Resource Include="Assets\Artwork\CloudVault.ico" />
+  </ItemGroup>
+
+  <ItemGroup Condition="('$(Configuration)' == 'Release' Or '$(PublishSingleFile)' == 'true') And Exists('Assets\Tools\cloudflared.exe.gz')">
+    <EmbeddedResource Include="Assets\Tools\cloudflared.exe.gz" LogicalName="CloudVault.Embedded.cloudflared.exe.gz" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\Artwork\CloudVault.ico</ApplicationIcon>
+    <ApplicationTitle>CloudVault</ApplicationTitle>
+    <Version>3.0.0</Version>
+    <Product>CloudVault Local Desktop</Product>
+  </PropertyGroup>
+
+</Project>

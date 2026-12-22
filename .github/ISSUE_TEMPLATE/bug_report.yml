@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a reproducible bug in CloudVault
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do **not** paste real Telegram bot tokens, keys, passwords, or private file data in public issues.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear summary of what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open CloudVault
+        2. Go to ...
+        3. Trigger ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Windows 11 x64, .NET 10.0.x, CloudVault v3.0.0"
+    validations:
+      required: true

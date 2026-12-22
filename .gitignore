@@ -1,0 +1,105 @@
+# =============================================================================
+# CloudVault - .NET / WPF Source-Only Repository .gitignore
+# Strictly excludes compiled binaries, databases, secrets, and runtime data.
+# =============================================================================
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+publish/
+artifacts/
+out/
+
+# Executables, libraries, installers & compressed binaries (source code only)
+*.exe
+*.exe.gz
+*.dll
+*.pdb
+*.so
+*.dylib
+*.lib
+*.msi
+*.msix
+*.appx
+*.nupkg
+*.snupkg
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.gz
+src/CloudVault.Desktop/Assets/Tools/cloudflared*
+
+# Visual Studio / JetBrains / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.DotSettings.user
+*.rsuser
+*.cache
+*.tmp
+*.bak
+*.swp
+
+# Local databases & runtime data directories
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+[Dd]ata/
+[Ss][Qq][Ll]/
+[Ll]og/
+[Ll]ogs/
+*.log
+
+# Secrets, keys, certificates & environment files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+*.jks
+*.keystore
+secrets.json
+appsettings.local.json
+appsettings.*.local.json
+credentials.json
+token.json
+master.key.bin
+*.key.bin
+session.bin
+local_session.bin
+device.identity.bin
+device_credentials.bin
+
+# Test results & coverage
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.xml
+coverage*.json
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

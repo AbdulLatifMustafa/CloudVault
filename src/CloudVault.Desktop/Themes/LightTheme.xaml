@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- macOS Tahoe Light Mode Semantic Color Tokens -->
+    <Color x:Key="AppBgColor">#F5F5F7</Color>
+    <Color x:Key="SidebarBgColor">#EBEBEF</Color>
+    <Color x:Key="ToolbarBgColor">#F7F7F9</Color>
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+    <Color x:Key="GroupSurfaceColor">#FFFFFF</Color>
+    <Color x:Key="SecondarySurfaceColor">#EEEEF2</Color>
+    <Color x:Key="ElevatedSurfaceColor">#FFFFFF</Color>
+    <Color x:Key="SegmentedTrackColor">#E5E5EA</Color>
+    <Color x:Key="SegmentedActiveColor">#FFFFFF</Color>
+    <Color x:Key="AccentColor">#007AFF</Color>
+    <Color x:Key="AccentHoverColor">#0066D6</Color>
+    <Color x:Key="AccentSoftColor">#1F007AFF</Color>
+    <Color x:Key="OnAccentColor">#FFFFFF</Color>
+    <Color x:Key="TextPrimaryColor">#1D1D1F</Color>
+    <Color x:Key="TextSecondaryColor">#5F5F64</Color>
+    <Color x:Key="TextMutedColor">#8A8A90</Color>
+    <Color x:Key="BorderColor">#D6D6DC</Color>
+    <Color x:Key="BorderSubtleColor">#E6E6EC</Color>
+    <Color x:Key="SeparatorColor">#E5E5EA</Color>
+    <Color x:Key="SuccessColor">#1F8A3B</Color>
+    <Color x:Key="SuccessSoftColor">#1A1F8A3B</Color>
+    <Color x:Key="WarningColor">#C76A00</Color>
+    <Color x:Key="WarningSoftColor">#1AC76A00</Color>
+    <Color x:Key="DangerColor">#D70015</Color>
+    <Color x:Key="DangerSoftColor">#1AD70015</Color>
+    <Color x:Key="YellowColor">#B25000</Color>
+    <Color x:Key="GrayColor">#8E8E93</Color>
+    <Color x:Key="HoverRowColor">#0D000000</Color>
+    <Color x:Key="SelectedRowColor">#1A007AFF</Color>
+    <Color x:Key="SliderTrackColor">#D6D6DC</Color>
+    <Color x:Key="SliderThumbColor">#FFFFFF</Color>
+    <Color x:Key="TooltipBgColor">#FBFBFD</Color>
+    <Color x:Key="TrafficCloseColor">#FF5F57</Color>
+    <Color x:Key="TrafficMinColor">#FEBC2E</Color>
+    <Color x:Key="TrafficMaxColor">#28C840</Color>
+
+    <SolidColorBrush x:Key="AppBgBrush" Color="{StaticResource AppBgColor}"/>
+    <SolidColorBrush x:Key="SidebarBgBrush" Color="{StaticResource SidebarBgColor}"/>
+    <SolidColorBrush x:Key="ToolbarBgBrush" Color="{StaticResource ToolbarBgColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="GroupSurfaceBrush" Color="{StaticResource GroupSurfaceColor}"/>
+    <SolidColorBrush x:Key="SecondarySurfaceBrush" Color="{StaticResource SecondarySurfaceColor}"/>
+    <SolidColorBrush x:Key="ElevatedSurfaceBrush" Color="{StaticResource ElevatedSurfaceColor}"/>
+    <SolidColorBrush x:Key="SegmentedTrackBrush" Color="{StaticResource SegmentedTrackColor}"/>
+    <SolidColorBrush x:Key="SegmentedActiveBrush" Color="{StaticResource SegmentedActiveColor}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}"/>
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentSoftColor}"/>
+    <SolidColorBrush x:Key="OnAccentBrush" Color="{StaticResource OnAccentColor}"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
+    <SolidColorBrush x:Key="BorderBrushTheme" Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}"/>
+    <SolidColorBrush x:Key="SeparatorBrush" Color="{StaticResource SeparatorColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="{StaticResource SuccessSoftColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="{StaticResource WarningSoftColor}"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="{StaticResource DangerSoftColor}"/>
+    <SolidColorBrush x:Key="YellowBrush" Color="{StaticResource YellowColor}"/>
+    <SolidColorBrush x:Key="GrayBrush" Color="{StaticResource GrayColor}"/>
+    <SolidColorBrush x:Key="HoverRowBrush" Color="{StaticResource HoverRowColor}"/>
+    <SolidColorBrush x:Key="SelectedRowBrush" Color="{StaticResource SelectedRowColor}"/>
+    <SolidColorBrush x:Key="SliderTrackBrush" Color="{StaticResource SliderTrackColor}"/>
+    <SolidColorBrush x:Key="SliderThumbBrush" Color="{StaticResource SliderThumbColor}"/>
+    <SolidColorBrush x:Key="TooltipBgBrush" Color="{StaticResource TooltipBgColor}"/>
+    <SolidColorBrush x:Key="TrafficCloseBrush" Color="{StaticResource TrafficCloseColor}"/>
+    <SolidColorBrush x:Key="TrafficMinBrush" Color="{StaticResource TrafficMinColor}"/>
+    <SolidColorBrush x:Key="TrafficMaxBrush" Color="{StaticResource TrafficMaxColor}"/>
+    <SolidColorBrush x:Key="OverlayBackdropBrush" Color="#55000000"/>
+</ResourceDictionary>

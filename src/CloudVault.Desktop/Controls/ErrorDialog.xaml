@@ -1,0 +1,28 @@
+<UserControl x:Class="CloudVault.Desktop.Controls.ErrorDialog"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CloudVault.Desktop.Controls"
+             Visibility="{Binding IsErrorDialogOpen, Converter={StaticResource BoolToVis}}">
+    <Grid Background="{DynamicResource OverlayBackdropBrush}">
+        <Border Background="{DynamicResource ElevatedSurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushTheme}"
+                BorderThickness="1" CornerRadius="14" Padding="24"
+                Width="400" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource DangerSoftBrush}" Margin="0,0,12,0">
+                        <c:LucideIcon IconKey="IconAlertTriangle" Width="18" Height="18" Foreground="{DynamicResource DangerBrush}"/>
+                    </Border>
+                    <TextBlock Text="{Binding ErrorDialogTitle}" FontFamily="{StaticResource AppDisplayFont}"
+                               FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Text="{Binding ErrorDialogMessage}" FontSize="12.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextWrapping="Wrap" LineHeight="19" Margin="0,0,0,20"/>
+                <Button Content="{DynamicResource Str_Ok}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right"
+                        Padding="22,7" Command="{Binding DismissErrorDialogCommand}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

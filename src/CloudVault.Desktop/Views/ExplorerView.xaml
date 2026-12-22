@@ -1,0 +1,700 @@
+<UserControl x:Class="CloudVault.Desktop.Views.ExplorerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CloudVault.Desktop.Controls"
+             xmlns:m="clr-namespace:CloudVault.Desktop.Models">
+    <Grid Margin="22,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <c:BreadcrumbNavigation VerticalAlignment="Center"
+                                    Visibility="{Binding IsBreadcrumbVisible, Converter={StaticResource BoolToVis}}"/>
+            <TextBlock Text="{Binding PageTitle}" FontSize="14" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
+                       Visibility="{Binding IsBreadcrumbVisible, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <ComboBox Style="{StaticResource ModernComboBox}" SelectedItem="{Binding SortField, Mode=TwoWay}"
+                          Width="104" Margin="0,0,6,0">
+                    <m:FileSortField>Date</m:FileSortField>
+                    <m:FileSortField>Name</m:FileSortField>
+                    <m:FileSortField>Size</m:FileSortField>
+                    <m:FileSortField>Type</m:FileSortField>
+                </ComboBox>
+
+                <Button Style="{StaticResource SecondaryButton}" Padding="8,7" Margin="0,0,8,0"
+                        Command="{Binding ToggleSortDirectionCommand}">
+                    <c:LucideIcon IconKey="IconArrowUpDown" Width="13" Height="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                </Button>
+
+                <!-- Segmented View Mode Selector: Grid / List / Column View -->
+                <Border Background="{DynamicResource ElevatedSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushTheme}"
+                        BorderThickness="1" CornerRadius="8" Padding="2" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Padding="7,5" Command="{Binding SetViewModeCommand}" CommandParameter="{x:Static m:ExplorerViewMode.Grid}" ToolTip="{DynamicResource Str_GridView}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                                    <Style.Triggers><DataTrigger Binding="{Binding IsGridMode}" Value="True"><Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/></DataTrigger></Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <c:LucideIcon IconKey="IconGrid" Width="14" Height="14" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </Button>
+                        <Button Padding="7,5" Command="{Binding SetViewModeCommand}" CommandParameter="{x:Static m:ExplorerViewMode.List}" ToolTip="{DynamicResource Str_ListView}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                                    <Style.Triggers><DataTrigger Binding="{Binding IsListMode}" Value="True"><Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/></DataTrigger></Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <c:LucideIcon IconKey="IconList" Width="14" Height="14" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </Button>
+                        <Button Padding="7,5" Command="{Binding SetViewModeCommand}" CommandParameter="{x:Static m:ExplorerViewMode.Columns}" ToolTip="{DynamicResource Str_ColumnView}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                                    <Style.Triggers><DataTrigger Binding="{Binding IsColumnsMode}" Value="True"><Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/></DataTrigger></Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <c:LucideIcon IconKey="IconColumns" Width="14" Height="14" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <Button Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Command="{Binding PromptNewFolderCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:LucideIcon IconKey="IconFolderPlus" Width="14" Height="14" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Str_NewFolder}" Margin="6,0,0,0"
+                                   Visibility="{Binding IsCompactToolbar, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="UploadMenuBtn" Style="{StaticResource PrimaryButton}" Click="UploadMenu_Click">
+                    <Button.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="{DynamicResource Str_UploadFilesMenu}" Command="{Binding PickAndUploadFilesCommand}"/>
+                            <MenuItem Header="{DynamicResource Str_UploadFolder}" Command="{Binding PickAndUploadFolderCommand}"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                    <StackPanel Orientation="Horizontal">
+                        <c:LucideIcon IconKey="IconUpload" Width="14" Height="14" Foreground="{DynamicResource OnAccentBrush}"/>
+                        <TextBlock Text="{DynamicResource Str_Upload}" Margin="6,0,0,0"
+                                   Visibility="{Binding IsCompactToolbar, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                        <c:LucideIcon IconKey="IconChevronDown" Width="12" Height="12" Foreground="{DynamicResource OnAccentBrush}" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- File-Type Filter Pills inside ExplorerView -->
+        <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+            <Button Content="{DynamicResource Str_TypeAll}" Padding="11,4" Margin="0,0,6,4" FontSize="11.5"
+                    Command="{Binding SetExplorerTypeFilterCommand}" CommandParameter="all">
+                <Button.Style><Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExplorerTypeAll}" Value="True"><Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></DataTrigger></Style.Triggers></Style></Button.Style>
+            </Button>
+            <Button Content="{DynamicResource Str_TypeText}" Padding="11,4" Margin="0,0,6,4" FontSize="11.5"
+                    Command="{Binding SetExplorerTypeFilterCommand}" CommandParameter="text">
+                <Button.Style><Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExplorerTypeText}" Value="True"><Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></DataTrigger></Style.Triggers></Style></Button.Style>
+            </Button>
+            <Button Content="{DynamicResource Str_TypeImages}" Padding="11,4" Margin="0,0,6,4" FontSize="11.5"
+                    Command="{Binding SetExplorerTypeFilterCommand}" CommandParameter="image">
+                <Button.Style><Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExplorerTypeImage}" Value="True"><Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></DataTrigger></Style.Triggers></Style></Button.Style>
+            </Button>
+            <Button Content="{DynamicResource Str_TypeVideo}" Padding="11,4" Margin="0,0,6,4" FontSize="11.5"
+                    Command="{Binding SetExplorerTypeFilterCommand}" CommandParameter="video">
+                <Button.Style><Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExplorerTypeVideo}" Value="True"><Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></DataTrigger></Style.Triggers></Style></Button.Style>
+            </Button>
+            <Button Content="{DynamicResource Str_TypeAudio}" Padding="11,4" Margin="0,0,6,4" FontSize="11.5"
+                    Command="{Binding SetExplorerTypeFilterCommand}" CommandParameter="audio">
+                <Button.Style><Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExplorerTypeAudio}" Value="True"><Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></DataTrigger></Style.Triggers></Style></Button.Style>
+            </Button>
+            <Button Content="{DynamicResource Str_TypeArchive}" Padding="11,4" Margin="0,0,6,4" FontSize="11.5"
+                    Command="{Binding SetExplorerTypeFilterCommand}" CommandParameter="archive">
+                <Button.Style><Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExplorerTypeArchive}" Value="True"><Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></DataTrigger></Style.Triggers></Style></Button.Style>
+            </Button>
+            <Button Content="{DynamicResource Str_TypeCode}" Padding="11,4" Margin="0,0,6,4" FontSize="11.5"
+                    Command="{Binding SetExplorerTypeFilterCommand}" CommandParameter="code">
+                <Button.Style><Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExplorerTypeCode}" Value="True"><Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></DataTrigger></Style.Triggers></Style></Button.Style>
+            </Button>
+        </WrapPanel>
+
+        <Grid Grid.Row="2">
+            <!-- Smart Sharing & Live Streaming Hub (when on Shared With Me) -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsSharedHubVisible, Converter={StaticResource BoolToVis}}">
+                <StackPanel MaxWidth="1040" HorizontalAlignment="Stretch">
+                    <!-- Public Internet HTTPS Tunnel Card (Zero Signup · Cloudflare Quick Tunnel) -->
+                    <Border Style="{StaticResource SettingsGroup}" Padding="16,14" Margin="0,0,0,14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Width="40" Height="40" CornerRadius="10" Margin="0,0,12,0" VerticalAlignment="Center"
+                                    Background="{DynamicResource AccentSoftBrush}">
+                                <c:LucideIcon IconKey="IconGlobe" Width="18" Height="18" Foreground="{DynamicResource AccentBrush}"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                    <TextBlock Text="{DynamicResource Str_PublicTunnelTitle}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <Border CornerRadius="99" Padding="8,2" Margin="8,0,0,0" Background="{DynamicResource SecondarySurfaceBrush}">
+                                        <TextBlock FontSize="10.5" FontWeight="SemiBold">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="{DynamicResource Str_TunnelStatusLan}"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsPublicTunnelActive}" Value="True">
+                                                            <Setter Property="Text" Value="{DynamicResource Str_TunnelStatusPublic}"/>
+                                                            <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="{Binding PublicTunnelStatusText}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <Button Grid.Column="2" Padding="14,8" VerticalAlignment="Center"
+                                    IsEnabled="{Binding IsPublicTunnelBusy, Converter={StaticResource InvBool}}"
+                                    Command="{Binding TogglePublicTunnelCommand}">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                                        <Setter Property="Content" Value="{DynamicResource Str_EnablePublicTunnel}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsPublicTunnelActive}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource DangerBrush}"/>
+                                                <Setter Property="Content" Value="{DynamicResource Str_DisablePublicTunnel}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="11" Padding="14,11" Margin="0,0,0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <c:LucideIcon Grid.Column="0" IconKey="IconShare" Width="16" Height="16" Foreground="{DynamicResource AccentBrush}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_SmartShareBanner}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" LineHeight="18"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Search + Per-Page (25/50/100/200) + Clear All Active Links Toolbar -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="{DynamicResource SecondarySurfaceBrush}"
+                                BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                                CornerRadius="9" Padding="10,6" Margin="0,0,10,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <c:LucideIcon Grid.Column="0" IconKey="IconSearch" Width="14" Height="14" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,8,0"/>
+                                <Grid Grid.Column="1">
+                                    <TextBlock Text="{DynamicResource Str_SearchTransfersPlaceholder}" FontSize="12"
+                                               Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" IsHitTestVisible="False"
+                                               Visibility="{Binding SharedSearchQuery, Converter={StaticResource NullToVis}, ConverterParameter=Invert}"/>
+                                    <TextBox Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextPrimaryBrush}"
+                                             FontSize="12.5" VerticalAlignment="Center"
+                                             Text="{Binding SharedSearchQuery, UpdateSourceTrigger=PropertyChanged}"/>
+                                </Grid>
+                                <Button Grid.Column="2" Style="{StaticResource GhostButton}" Padding="3"
+                                        Visibility="{Binding SharedSearchQuery, Converter={StaticResource NullToVis}}"
+                                        Command="{Binding ClearSharedSearchCommand}">
+                                    <c:LucideIcon IconKey="IconX" Width="12" Height="12" Foreground="{DynamicResource TextMutedBrush}"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                            <TextBlock Text="{DynamicResource Str_PerPageLabel}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <ComboBox Style="{StaticResource ModernComboBox}" Width="72" FlowDirection="LeftToRight"
+                                      ItemsSource="{Binding SharedPageSizeChoices}"
+                                      SelectedItem="{Binding SharedPageSize, Mode=TwoWay}"
+                                      ToolTip="{DynamicResource Str_PerPageTooltip}" Margin="0,0,10,0"/>
+                            <TextBlock Text="{Binding SharedPageRangeLabel}" FlowDirection="LeftToRight"
+                                       FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <Button Grid.Column="2" Style="{StaticResource DangerButton}" Padding="11,6"
+                                Visibility="{Binding HasActiveSmartShares, Converter={StaticResource BoolToVis}}"
+                                Command="{Binding RevokeAllSmartSharesCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <c:LucideIcon IconKey="IconTrash" Width="12" Height="12" Foreground="{DynamicResource DangerBrush}" Margin="0,0,5,0"/>
+                                <TextBlock Text="{DynamicResource Str_RevokeAllLinks}" FontSize="11.5"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Active Smart Links (1 unique link per file) — List/Columns vs Grid -->
+                    <StackPanel Visibility="{Binding HasFilteredActiveSmartShares, Converter={StaticResource BoolToVis}}">
+                        <!-- Grid View for Active Share Links -->
+                        <ItemsControl ItemsSource="{Binding FilteredActiveSmartShares}"
+                                      Visibility="{Binding IsGridMode, Converter={StaticResource BoolToVis}}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource SettingsGroup}" Width="316" Padding="15,14" Margin="0,0,12,12">
+                                        <StackPanel>
+                                            <DockPanel Margin="0,0,0,10">
+                                                <Border Width="38" Height="38" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}" Margin="0,0,10,0">
+                                                    <c:LucideIcon IconKey="IconPlay" Width="16" Height="16" Foreground="{DynamicResource AccentBrush}"/>
+                                                </Border>
+                                                <Border DockPanel.Dock="Right" CornerRadius="99" Padding="8,2" VerticalAlignment="Top"
+                                                        Background="{DynamicResource SecondarySurfaceBrush}">
+                                                    <TextBlock FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Text" Value="{DynamicResource Str_ModePreviewOnly}"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding AllowsDownload}" Value="True">
+                                                                        <Setter Property="Text" Value="{DynamicResource Str_ModeAllowDownload}"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Border>
+                                                <TextBlock Text="{Binding FileName}" FlowDirection="LeftToRight" FontSize="13" FontWeight="SemiBold"
+                                                           VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                            </DockPanel>
+                                            <TextBox Text="{Binding EffectiveUrl, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                                                     FlowDirection="LeftToRight" FontFamily="{StaticResource AppMonoFont}"
+                                                     FontSize="10.5" Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,4"/>
+                                            <TextBlock FlowDirection="LeftToRight" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,10">
+                                                <Run Text="{Binding FormattedSize, Mode=OneWay}"/>
+                                                <Run Text=" · "/>
+                                                <Run Text="{Binding ExpiryLabel, Mode=OneWay}"/>
+                                                <Run Text=" · Views: "/>
+                                                <Run Text="{Binding HitCount, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="6"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="6"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Button Grid.Column="0" Style="{StaticResource SecondaryButton}" Padding="8,5" FontSize="11" Content="{DynamicResource Str_OpenPreview}"
+                                                        Command="{Binding DataContext.OpenSmartShareInBrowserCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"/>
+                                                <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Padding="10,5" FontSize="11" Content="{DynamicResource Str_Copy}"
+                                                        Command="{Binding DataContext.CopySmartShareUrlCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"/>
+                                                <Button Grid.Column="4" Style="{StaticResource DangerButton}" Padding="8,5" FontSize="11"
+                                                        ToolTip="{DynamicResource Str_RevokeLink}"
+                                                        Command="{Binding DataContext.RevokeSmartShareCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <c:LucideIcon IconKey="IconTrash" Width="12" Height="12" Foreground="{DynamicResource DangerBrush}"/>
+                                                </Button>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- List / Columns View for Active Share Links -->
+                        <ItemsControl ItemsSource="{Binding FilteredActiveSmartShares}"
+                                      Visibility="{Binding IsGridMode, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource SettingsGroup}" Padding="16,14" Margin="0,0,0,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Width="42" Height="42" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}" Margin="0,0,12,0" VerticalAlignment="Center">
+                                                <c:LucideIcon IconKey="IconPlay" Width="18" Height="18" Foreground="{DynamicResource AccentBrush}"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,14,0">
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                    <TextBlock Text="{Binding FileName}" FlowDirection="LeftToRight" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                    <Border CornerRadius="99" Padding="8,2" Margin="8,0,0,0" Background="{DynamicResource SecondarySurfaceBrush}">
+                                                        <TextBlock FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Text" Value="{DynamicResource Str_ModePreviewOnly}"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding AllowsDownload}" Value="True">
+                                                                            <Setter Property="Text" Value="{DynamicResource Str_ModeAllowDownload}"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </Border>
+                                                </StackPanel>
+                                                <TextBox Text="{Binding EffectiveUrl, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                                                         FlowDirection="LeftToRight" HorizontalAlignment="Left" FontFamily="{StaticResource AppMonoFont}"
+                                                         FontSize="11.5" Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,3"/>
+                                                <TextBlock FlowDirection="LeftToRight" HorizontalAlignment="Left" FontSize="11" Foreground="{DynamicResource TextMutedBrush}">
+                                                    <Run Text="{Binding FormattedSize, Mode=OneWay}"/>
+                                                    <Run Text=" · "/>
+                                                    <Run Text="{Binding ExpiryLabel, Mode=OneWay}"/>
+                                                    <Run Text=" · Views: "/>
+                                                    <Run Text="{Binding HitCount, Mode=OneWay}"/>
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Style="{StaticResource SecondaryButton}" Padding="10,6" Margin="0,0,6,0" Content="{DynamicResource Str_OpenPreview}"
+                                                        Command="{Binding DataContext.OpenSmartShareInBrowserCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"/>
+                                                <Button Style="{StaticResource PrimaryButton}" Padding="10,6" Margin="0,0,6,0" Content="{DynamicResource Str_Copy}"
+                                                        Command="{Binding DataContext.CopySmartShareUrlCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"/>
+                                                <Button Style="{StaticResource DangerButton}" Padding="10,6" Content="{DynamicResource Str_RevokeLink}"
+                                                        Command="{Binding DataContext.RevokeSmartShareCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- Empty Smart Share State (only compact banner when vault has files to share below) -->
+                    <Border Style="{StaticResource SettingsGroup}" Padding="22" Margin="0,0,0,18"
+                            Visibility="{Binding ShowNoActiveSharesBanner, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <c:LucideIcon IconKey="IconInfo" Width="16" Height="16" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource Str_NoActiveSharesTitle}" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Quick-Share All Vault Files Directly from Shared Hub (1-Click, paginated, Grid/List/Columns!) -->
+                    <StackPanel Visibility="{Binding HasShareableVaultFiles, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{DynamicResource Str_QuickShareVaultFiles}" Style="{StaticResource GroupHeaderText}" Margin="2,0,0,10"/>
+
+                        <!-- GRID VIEW -->
+                        <ItemsControl ItemsSource="{Binding PagedShareableVaultFiles}"
+                                      Visibility="{Binding IsGridMode, Converter={StaticResource BoolToVis}}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource SettingsGroup}" Width="248" Padding="15,14" Margin="0,0,12,12">
+                                        <StackPanel>
+                                            <DockPanel Margin="0,0,0,10">
+                                                <Border Width="40" Height="40" CornerRadius="10" FlowDirection="LeftToRight"
+                                                        Background="{Binding IconAccentHex, Converter={StaticResource HexToSoftBrush}}">
+                                                    <c:LucideIcon IconKey="{Binding IconKey}" Width="19" Height="19"
+                                                                  Foreground="{Binding IconAccentHex, Converter={StaticResource HexToBrush}}"/>
+                                                </Border>
+                                                <Border DockPanel.Dock="Right" CornerRadius="6" Padding="7,2" VerticalAlignment="Top"
+                                                        Background="{DynamicResource SecondarySurfaceBrush}"
+                                                        Visibility="{Binding ShortExtension, Converter={StaticResource NullToVis}}">
+                                                    <TextBlock Text="{Binding ShortExtension}" FlowDirection="LeftToRight"
+                                                               FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                </Border>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding Name}" FlowDirection="LeftToRight" HorizontalAlignment="Left"
+                                                       FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                            <TextBlock FlowDirection="LeftToRight" HorizontalAlignment="Left" FontSize="11"
+                                                       Foreground="{DynamicResource TextMutedBrush}" Margin="0,3,0,12">
+                                                <Run Text="{Binding FormattedSize, Mode=OneWay}"/>
+                                                <Run Text=" · "/>
+                                                <Run Text="{Binding FolderPath, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="5"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="5"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Button Grid.Column="0" Style="{StaticResource SecondaryButton}" Padding="7,6"
+                                                        ToolTip="{DynamicResource Str_StreamBtn}"
+                                                        IsEnabled="{Binding IsSharePending, Converter={StaticResource InvBool}}"
+                                                        Command="{Binding DataContext.StreamMediaNowCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                        <c:LucideIcon IconKey="IconPlay" Width="11" Height="11" Foreground="{DynamicResource AccentBrush}" Margin="0,0,4,0"/>
+                                                        <TextBlock Text="{DynamicResource Str_StreamBtn}" FontSize="11"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Padding="7,6"
+                                                        ToolTip="{DynamicResource Str_ShareLinkBtn}"
+                                                        IsEnabled="{Binding IsSharePending, Converter={StaticResource InvBool}}"
+                                                        Command="{Binding DataContext.CreateSmartShareLinkCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                        <c:LucideIcon IconKey="IconShare" Width="11" Height="11" Foreground="{DynamicResource OnAccentBrush}" Margin="0,0,4,0"/>
+                                                        <TextBlock Text="{DynamicResource Str_ShareLinkBtn}" FontSize="11"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button Grid.Column="4" Style="{StaticResource SecondaryButton}" Padding="8,6"
+                                                        ToolTip="{DynamicResource Str_SendBotBtn}"
+                                                        Command="{Binding DataContext.ShareFileViaBotCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <c:LucideIcon IconKey="IconSend" Width="12" Height="12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                </Button>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- LIST VIEW -->
+                        <ItemsControl ItemsSource="{Binding PagedShareableVaultFiles}"
+                                      Visibility="{Binding IsListMode, Converter={StaticResource BoolToVis}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource SettingsGroup}" Padding="14,12" Margin="0,0,0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="9" FlowDirection="LeftToRight"
+                                                    Background="{DynamicResource SecondarySurfaceBrush}" Margin="0,0,12,0" VerticalAlignment="Center">
+                                                <c:LucideIcon IconKey="{Binding IconKey}" Width="18" Height="18" Foreground="{DynamicResource AccentBrush}"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                                <TextBlock Text="{Binding Name}" FlowDirection="LeftToRight" HorizontalAlignment="Left"
+                                                           FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock FlowDirection="LeftToRight" HorizontalAlignment="Left" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}">
+                                                    <Run Text="{Binding FormattedSize, Mode=OneWay}"/>
+                                                    <Run Text=" · "/>
+                                                    <Run Text="{Binding FolderPath, Mode=OneWay}"/>
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Style="{StaticResource SecondaryButton}" Padding="10,6" Margin="0,0,6,0"
+                                                        IsEnabled="{Binding IsSharePending, Converter={StaticResource InvBool}}"
+                                                        Command="{Binding DataContext.StreamMediaNowCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <c:LucideIcon IconKey="IconPlay" Width="12" Height="12" Foreground="{DynamicResource AccentBrush}" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="{DynamicResource Str_StreamBtn}" FontSize="11.5"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button Style="{StaticResource PrimaryButton}" Padding="10,6" Margin="0,0,6,0"
+                                                        IsEnabled="{Binding IsSharePending, Converter={StaticResource InvBool}}"
+                                                        Command="{Binding DataContext.CreateSmartShareLinkCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <c:LucideIcon IconKey="IconShare" Width="12" Height="12" Foreground="{DynamicResource OnAccentBrush}" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="{DynamicResource Str_ShareLinkBtn}" FontSize="11.5"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button Style="{StaticResource SecondaryButton}" Padding="10,6"
+                                                        Command="{Binding DataContext.ShareFileViaBotCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <c:LucideIcon IconKey="IconSend" Width="12" Height="12" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="{DynamicResource Str_SendBotBtn}" FontSize="11.5"/>
+                                                    </StackPanel>
+                                                </Button>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- COLUMNS VIEW (macOS Finder Master-Detail Share Inspector) -->
+                        <Border Style="{StaticResource CardBorder}" Padding="0" MinHeight="280"
+                                Visibility="{Binding IsColumnsMode, Converter={StaticResource BoolToVis}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" MinWidth="260"/>
+                                    <ColumnDefinition Width="1"/>
+                                    <ColumnDefinition Width="320" MinWidth="250"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Left Column: File List -->
+                                <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" MaxHeight="520" Padding="8">
+                                    <ItemsControl ItemsSource="{Binding PagedShareableVaultFiles}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button HorizontalContentAlignment="Stretch"
+                                                        Padding="10,9" Margin="0,1"
+                                                        Command="{Binding DataContext.SelectSharedItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Border Grid.Column="0" Width="30" Height="30" CornerRadius="7" Margin="0,0,10,0" FlowDirection="LeftToRight"
+                                                                Background="{Binding IconAccentHex, Converter={StaticResource HexToSoftBrush}}">
+                                                            <c:LucideIcon IconKey="{Binding IconKey}" Width="14" Height="14"
+                                                                          Foreground="{Binding IconAccentHex, Converter={StaticResource HexToBrush}}"/>
+                                                        </Border>
+                                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding Name}" FlowDirection="LeftToRight" HorizontalAlignment="Left"
+                                                                       FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"
+                                                                       TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock Text="{Binding FormattedSize}" FlowDirection="LeftToRight" HorizontalAlignment="Left"
+                                                                       FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                                        </StackPanel>
+                                                        <c:LucideIcon Grid.Column="2" IconKey="IconChevronRight" Width="12" Height="12"
+                                                                      Foreground="{DynamicResource TextMutedBrush}" Margin="6,0,0,0"/>
+                                                    </Grid>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+
+                                <Border Grid.Column="1" Background="{DynamicResource BorderSubtleBrush}"/>
+
+                                <!-- Right Column: Quick Preview & Share Actions -->
+                                <StackPanel Grid.Column="2" Margin="22,20" VerticalAlignment="Top">
+                                    <TextBlock Text="{DynamicResource Str_InspectorEmpty}" FontSize="12"
+                                               Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"
+                                               Visibility="{Binding SelectedSharedItem, Converter={StaticResource NullToVis}, ConverterParameter=Invert}"/>
+                                    <StackPanel Visibility="{Binding SelectedSharedItem, Converter={StaticResource NullToVis}}">
+                                        <Border Width="58" Height="58" CornerRadius="14" HorizontalAlignment="Center" Margin="0,4,0,12"
+                                                Background="{Binding SelectedSharedItem.IconAccentHex, Converter={StaticResource HexToSoftBrush}}">
+                                            <c:LucideIcon IconKey="{Binding SelectedSharedItem.IconKey}" Width="28" Height="28"
+                                                          Foreground="{Binding SelectedSharedItem.IconAccentHex, Converter={StaticResource HexToBrush}}"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding SelectedSharedItem.Name}" FlowDirection="LeftToRight"
+                                                   FontSize="13.5" FontWeight="SemiBold" TextAlignment="Center"
+                                                   TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{Binding SelectedSharedItem.FormattedSize}" FlowDirection="LeftToRight"
+                                                   FontSize="12" HorizontalAlignment="Center" Margin="0,3,0,14"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <TextBlock Text="{DynamicResource Str_Type}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding SelectedSharedItem.FileTypeLabel}" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right"/>
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <TextBlock Text="{DynamicResource Str_Location}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding SelectedSharedItem.FolderPath}" FlowDirection="LeftToRight" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right"/>
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,0,16">
+                                            <TextBlock Text="{DynamicResource Str_Modified}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding SelectedSharedItem.FormattedDate}" FlowDirection="LeftToRight" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right"/>
+                                        </DockPanel>
+                                        <Button Style="{StaticResource PrimaryButton}" Padding="12,8" Margin="0,0,0,7"
+                                                IsEnabled="{Binding SelectedSharedItem.IsSharePending, Converter={StaticResource InvBool}}"
+                                                Command="{Binding CreateSmartShareLinkCommand}"
+                                                CommandParameter="{Binding SelectedSharedItem}">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <c:LucideIcon IconKey="IconShare" Width="13" Height="13" Foreground="{DynamicResource OnAccentBrush}" Margin="0,0,6,0"/>
+                                                <TextBlock Text="{DynamicResource Str_ShareLinkBtn}" FontSize="12"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="6"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Style="{StaticResource SecondaryButton}" Padding="10,7"
+                                                    IsEnabled="{Binding SelectedSharedItem.IsSharePending, Converter={StaticResource InvBool}}"
+                                                    Command="{Binding StreamMediaNowCommand}"
+                                                    CommandParameter="{Binding SelectedSharedItem}">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                    <c:LucideIcon IconKey="IconPlay" Width="12" Height="12" Foreground="{DynamicResource AccentBrush}" Margin="0,0,5,0"/>
+                                                    <TextBlock Text="{DynamicResource Str_StreamBtn}" FontSize="11.5"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Padding="10,7"
+                                                    Command="{Binding ShareFileViaBotCommand}"
+                                                    CommandParameter="{Binding SelectedSharedItem}">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                    <c:LucideIcon IconKey="IconSend" Width="12" Height="12" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,5,0"/>
+                                                    <TextBlock Text="{DynamicResource Str_SendBotBtn}" FontSize="11.5"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </Grid>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Pagination Bar for Shareable Vault Files -->
+                        <Border Style="{StaticResource SettingsGroup}" Padding="14,10" Margin="0,8,0,12"
+                                Visibility="{Binding ShowSharedPagination, Converter={StaticResource BoolToVis}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" Style="{StaticResource SecondaryButton}" Content="{DynamicResource Str_PrevPage}"
+                                        IsEnabled="{Binding SharedCanPrevPage}" Command="{Binding SharedPrevPageCommand}"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <ItemsControl ItemsSource="{Binding SharedPageNumbers}">
+                                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Content="{Binding}" Style="{StaticResource SecondaryButton}" Padding="11,5" Margin="3,0"
+                                                        Command="{Binding DataContext.SharedGoToPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="{Binding SharedPageRangeLabel}" FlowDirection="LeftToRight" Margin="12,0,0,0"
+                                               FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Content="{DynamicResource Str_NextPage}"
+                                        IsEnabled="{Binding SharedCanNextPage}" Command="{Binding SharedNextPageCommand}"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Regular Explorer Files -->
+            <Grid Visibility="{Binding IsExplorerFilesVisible, Converter={StaticResource BoolToVis}}">
+                <c:LoadingState Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"/>
+
+                <Border Style="{StaticResource SettingsGroup}" Padding="42"
+                        Visibility="{Binding ShowEmptyExplorer, Converter={StaticResource BoolToVis}}">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Image Source="/Assets/Artwork/empty_vault.png" Width="96" Height="96" Margin="0,0,0,12" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock Text="{DynamicResource Str_EmptyViewTitle}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{DynamicResource Str_EmptyViewDesc}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextAlignment="Center" MaxWidth="360" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Grid Visibility="{Binding ShowEmptyExplorer, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                    <c:FileGrid Visibility="{Binding IsGridMode, Converter={StaticResource BoolToVis}}"/>
+                    <c:FileList Visibility="{Binding IsListMode, Converter={StaticResource BoolToVis}}"/>
+                    <c:FileColumns Visibility="{Binding IsColumnsMode, Converter={StaticResource BoolToVis}}"/>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

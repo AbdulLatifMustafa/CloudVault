@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CloudVault.Application/CloudVault.Application.csproj" />
+    <Project Path="src/CloudVault.Desktop/CloudVault.Desktop.csproj" />
+    <Project Path="src/CloudVault.Domain/CloudVault.Domain.csproj" />
+    <Project Path="src/CloudVault.Infrastructure/CloudVault.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CloudVault.Tests/CloudVault.Tests.csproj" />
+  </Folder>
+</Solution>

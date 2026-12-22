@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Accessible Focus Visuals & Directional Helpers -->
+    <Style x:Key="AccessibleFocusVisual">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2"
+                            CornerRadius="8" Margin="-2" SnapsToDevicePixels="True"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Non-directional numeric / filename isolation helper -->
+    <Style x:Key="LtrIsolatedText" TargetType="TextBlock">
+        <Setter Property="FlowDirection" Value="LeftToRight"/>
+    </Style>
+
+    <!-- Horizontal flip transform for directional icons (e.g. chevrons, back/forward) -->
+    <ScaleTransform x:Key="RtlFlipTransform" ScaleX="-1" ScaleY="1"/>
+</ResourceDictionary>

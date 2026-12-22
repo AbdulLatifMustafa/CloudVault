@@ -1,0 +1,572 @@
+<UserControl x:Class="CloudVault.Desktop.Views.SettingsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CloudVault.Desktop.Controls"
+             xmlns:m="clr-namespace:CloudVault.Desktop.Models">
+    <!-- Single-column spacious macOS System Settings pane (NO nested duplicate sidebar!) -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="36,28">
+        <StackPanel MaxWidth="1020" HorizontalAlignment="Stretch">
+
+            <!-- 1. GENERAL & APPEARANCE -->
+            <StackPanel Visibility="{Binding IsSettingsGeneral, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{DynamicResource Str_GeneralSettingsTitle}" Style="{StaticResource PageTitleText}"/>
+                <TextBlock Text="{DynamicResource Str_GeneralSettingsSubtitle}" Style="{StaticResource PageSubtitleText}" Margin="0,3,0,22"/>
+
+                <TextBlock Text="{DynamicResource Str_Appearance}" Style="{StaticResource GroupHeaderText}"/>
+                <Border Style="{StaticResource SettingsGroup}" Margin="0,0,0,20">
+                    <StackPanel>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Str_Language}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_LanguageDesc}" Style="{StaticResource RowDescText}"/>
+                            </StackPanel>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentedTrack}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="English" Padding="14,6" FontSize="12" Command="{Binding SetLanguageCommand}" CommandParameter="en-US">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsEnglish}" Value="True">
+                                                        <Setter Property="Background" Value="{DynamicResource SegmentedActiveBrush}"/>
+                                                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                    <Button Content="العربية" Padding="14,6" FontSize="12" Command="{Binding SetLanguageCommand}" CommandParameter="ar-EG">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsArabic}" Value="True">
+                                                        <Setter Property="Background" Value="{DynamicResource SegmentedActiveBrush}"/>
+                                                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Str_ThemeMode}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_ThemeModeDesc}" Style="{StaticResource RowDescText}"/>
+                            </StackPanel>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentedTrack}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="{DynamicResource Str_ThemeLight}" Padding="13,6" FontSize="12" Style="{StaticResource GhostButton}"
+                                            Command="{Binding SetThemeCommand}" CommandParameter="{x:Static m:AppThemeMode.Light}"/>
+                                    <Button Content="{DynamicResource Str_ThemeDark}" Padding="13,6" FontSize="12" Style="{StaticResource GhostButton}"
+                                            Command="{Binding SetThemeCommand}" CommandParameter="{x:Static m:AppThemeMode.Dark}"/>
+                                    <Button Content="{DynamicResource Str_ThemeSystem}" Padding="13,6" FontSize="12" Style="{StaticResource GhostButton}"
+                                            Command="{Binding SetThemeCommand}" CommandParameter="{x:Static m:AppThemeMode.System}"/>
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Str_ReducedMotion}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_ReducedMotionDesc}" Style="{StaticResource RowDescText}"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ReducedMotion, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{DynamicResource Str_GeneralNotifications}" Style="{StaticResource GroupHeaderText}"/>
+                <Border Style="{StaticResource SettingsGroup}" Margin="0,0,0,20">
+                    <StackPanel>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Str_ConfirmDelete}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_ConfirmDeleteDesc}" Style="{StaticResource RowDescText}"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ConfirmBeforeDelete, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Str_ShowNotifications}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_ShowNotificationsDesc}" Style="{StaticResource RowDescText}"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <TextBlock Text="{DynamicResource Str_DefaultDownloadFolder}" Style="{StaticResource RowTitleText}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" Style="{StaticResource ModernTextBox}" FlowDirection="LeftToRight" Text="{Binding DefaultDownloadFolder, Mode=TwoWay}" Margin="0,0,8,0"/>
+                                <Button Grid.Column="1" Content="{DynamicResource Str_Browse}" Style="{StaticResource SecondaryButton}" Command="{Binding ChooseDownloadFolderCommand}"/>
+                            </Grid>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Startup & Tray Behavior -->
+                <TextBlock Text="{DynamicResource Str_StartupTrayHeader}" Style="{StaticResource GroupHeaderText}"/>
+                <Border Style="{StaticResource SettingsGroup}" Margin="0,0,0,20">
+                    <StackPanel>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource Str_StartWithWindows}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_StartWithWindowsDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding StartWithWindows, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource Str_StartMinimizedToTray}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_StartMinimizedToTrayDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding StartMinimizedToTray, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource Str_MinimizeToTrayOnClose}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_MinimizeToTrayOnCloseDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding MinimizeToTrayOnClose, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource Str_ShowTrayIcon}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_ShowTrayIconDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowTrayIcon, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource Str_KeepRunningInBackground}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_KeepRunningInBackgroundDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding KeepRunningInBackground, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 2. ACCOUNT -->
+            <StackPanel Visibility="{Binding IsSettingsAccount, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{DynamicResource Str_AccountTitle}" Style="{StaticResource PageTitleText}"/>
+                <TextBlock Text="{DynamicResource Str_AccountSubtitle}" Style="{StaticResource PageSubtitleText}" Margin="0,3,0,22"/>
+                <Border Style="{StaticResource SettingsGroup}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="18,18,18,16">
+                            <Border Width="52" Height="52" CornerRadius="26" Background="{DynamicResource AccentBrush}" Margin="0,0,14,0">
+                                <TextBlock Text="{Binding CurrentUserInitials}" Foreground="{DynamicResource OnAccentBrush}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding CurrentUserName}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{Binding CurrentUserEmail}" FlowDirection="LeftToRight" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <TextBlock Text="{DynamicResource Str_DisplayName}" Style="{StaticResource RowTitleText}" VerticalAlignment="Center" Width="160"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" Style="{StaticResource ModernTextBox}" Text="{Binding ProfileNameDraft, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"/>
+                                <Button Grid.Column="1" Content="{DynamicResource Str_SaveProfile}" Style="{StaticResource PrimaryButton}" Command="{Binding SaveProfileCommand}"/>
+                            </Grid>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <TextBlock Text="{DynamicResource Str_LocalVaultBadge}" Style="{StaticResource RowDescText}" VerticalAlignment="Center"/>
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Str_SignOut}" Style="{StaticResource DangerButton}" HorizontalAlignment="Right" Command="{Binding LogoutCommand}"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 3. SECURITY & PRIVACY -->
+            <StackPanel Visibility="{Binding IsSettingsSecurity, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,22">
+                    <Image Source="/Assets/Artwork/security_shield.png" Width="52" Height="52" Margin="0,0,16,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Str_SecurityTitle}" Style="{StaticResource PageTitleText}"/>
+                        <TextBlock Text="{DynamicResource Str_SecuritySubtitle}" Style="{StaticResource PageSubtitleText}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Style="{StaticResource SettingsGroup}" Margin="0,0,0,20">
+                    <StackPanel>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Str_AppLockTitle}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_AppLockDesc}" Style="{StaticResource RowDescText}"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding AppLockEnabled, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <TextBlock Text="{DynamicResource Str_DpapiProtection}" Style="{StaticResource RowTitleText}" VerticalAlignment="Center"/>
+                            <Border DockPanel.Dock="Right" Background="{DynamicResource SuccessSoftBrush}" CornerRadius="99" Padding="10,4" HorizontalAlignment="Right">
+                                <TextBlock Text="{DynamicResource Str_DpapiActive}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}"/>
+                            </Border>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{DynamicResource Str_ChangePassword}" Style="{StaticResource GroupHeaderText}"/>
+                <Border Style="{StaticResource SettingsGroup}" Margin="0,0,0,20">
+                    <StackPanel Margin="18,16">
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource Str_CurrentPassword}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="CurrentPwdBox" Style="{StaticResource ModernPasswordBox}" FlowDirection="LeftToRight"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="{DynamicResource Str_NewPassword}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="NewPwdBox" Style="{StaticResource ModernPasswordBox}" FlowDirection="LeftToRight"/>
+                            </StackPanel>
+                        </Grid>
+                        <Button Content="{DynamicResource Str_UpdatePassword}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Click="ChangePassword_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{DynamicResource Str_RecoveryKeyTitle}" Style="{StaticResource GroupHeaderText}"/>
+                <Border Style="{StaticResource SettingsGroup}">
+                    <StackPanel Margin="18,16">
+                        <TextBlock Text="{DynamicResource Str_RecoveryKeyDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                        <Button Content="{DynamicResource Str_GenerateKey}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,0,0,10" Click="GenerateRecoveryKey_Click"/>
+                        <Border Background="{DynamicResource SecondarySurfaceBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" CornerRadius="8" Padding="12"
+                                Visibility="{Binding GeneratedRecoveryKey, Converter={StaticResource NullToVis}}">
+                            <DockPanel>
+                                <TextBox Text="{Binding GeneratedRecoveryKey, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" FlowDirection="LeftToRight"
+                                         FontFamily="{StaticResource AppMonoFont}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Button DockPanel.Dock="Right" Content="{DynamicResource Str_Copy}" Style="{StaticResource GhostButton}" Click="CopyRecoveryKey_Click"/>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Shamir 2-of-3 Threshold Recovery + Optional Bot-Only Mode -->
+                <TextBlock Text="{DynamicResource Str_ShamirHeader}" Style="{StaticResource GroupHeaderText}" Margin="0,22,0,8"/>
+                <Border Style="{StaticResource SettingsGroup}" Margin="0,0,0,20">
+                    <StackPanel Margin="18,16">
+                        <TextBlock Text="{DynamicResource Str_ShamirDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                        <WrapPanel Margin="0,0,0,10">
+                            <Button Style="{StaticResource PrimaryButton}" IsEnabled="{Binding IsSyncBusy, Converter={StaticResource InvBool}}"
+                                    Command="{Binding GenerateShamirSharesCommand}" Content="{DynamicResource Str_GenerateShamirBtn}" Margin="0,0,8,6"/>
+                        </WrapPanel>
+                        <Border Background="{DynamicResource SecondarySurfaceBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" CornerRadius="8" Padding="12"
+                                Margin="0,0,0,12" Visibility="{Binding GeneratedShamirShareC, Converter={StaticResource NullToVis}}">
+                            <DockPanel>
+                                <TextBox Text="{Binding GeneratedShamirShareC, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" FlowDirection="LeftToRight"
+                                         FontFamily="{StaticResource AppMonoFont}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Button DockPanel.Dock="Right" Content="{DynamicResource Str_Copy}" Style="{StaticResource GhostButton}" Click="CopyShamirShareC_Click"/>
+                            </DockPanel>
+                        </Border>
+                        <Separator Margin="0,4,0,12"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                                <TextBlock Text="{DynamicResource Str_BotAnchorToggleTitle}" Style="{StaticResource RowTitleText}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{DynamicResource Str_BotAnchorToggleDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" VerticalAlignment="Center"
+                                      IsChecked="{Binding IsBotAnchorConvenienceEnabled, Mode=TwoWay}"
+                                      Command="{Binding ApplyBotAnchorModeCommand}"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Zero-Download Multi-Device Sync (CVMAN01 Merkle Manifest) -->
+                <TextBlock Text="{DynamicResource Str_MultiDeviceSyncHeader}" Style="{StaticResource GroupHeaderText}"/>
+                <Border Style="{StaticResource SettingsGroup}">
+                    <StackPanel Margin="18,16">
+                        <TextBlock Text="{DynamicResource Str_MultiDeviceSyncDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding SyncStatusText}" FlowDirection="LeftToRight" HorizontalAlignment="Left" FontFamily="{StaticResource AppMonoFont}" FontSize="11.5"
+                                   Foreground="{DynamicResource AccentBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                        <WrapPanel>
+                            <Button Style="{StaticResource PrimaryButton}" IsEnabled="{Binding IsSyncBusy, Converter={StaticResource InvBool}}"
+                                    Command="{Binding PullSyncManifestCommand}" Content="{DynamicResource Str_SyncPullBtn}" Margin="0,0,8,6"/>
+                            <Button Style="{StaticResource SecondaryButton}" IsEnabled="{Binding IsSyncBusy, Converter={StaticResource InvBool}}"
+                                    Command="{Binding PushSyncManifestCommand}" Content="{DynamicResource Str_SyncPushBtn}" Margin="0,0,8,6"/>
+                            <Button Style="{StaticResource SecondaryButton}" Margin="0,0,0,6"
+                                    Command="{Binding NavigateCommand}" CommandParameter="{x:Static m:NavigationSection.Devices}">
+                                <StackPanel Orientation="Horizontal">
+                                    <c:LucideIcon IconKey="IconLaptop" Width="13" Height="13" Foreground="{DynamicResource AccentBrush}" Margin="0,0,6,0"/>
+                                    <TextBlock Text="{DynamicResource Str_ConnectedDevices}"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 4. TELEGRAM STORAGE (Sole CloudVault file storage provider) -->
+            <StackPanel Visibility="{Binding IsSettingsTelegram, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,22">
+                    <Image Source="/Assets/Artwork/telegram_storage.png" Width="54" Height="54" Margin="0,0,16,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Str_NavTelegramStorage}" Style="{StaticResource PageTitleText}"/>
+                        <TextBlock Text="{DynamicResource Str_TelegramStorageSubtitle}" Style="{StaticResource PageSubtitleText}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Background="{DynamicResource WarningSoftBrush}" CornerRadius="9" Padding="14,11" Margin="0,0,0,18">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <c:LucideIcon Grid.Column="0" IconKey="IconAlertTriangle" Width="15" Height="15" Foreground="{DynamicResource WarningBrush}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                        <TextBlock Grid.Column="1" Text="{DynamicResource Str_TelegramLimitNotice}" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" LineHeight="17"/>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource SettingsGroup}">
+                    <StackPanel>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Str_EnableTelegram}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{Binding TelegramStatusHint}" Style="{StaticResource RowDescText}"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding TelegramEnabled, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <DockPanel Margin="18,14">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Str_EncryptUploads}" Style="{StaticResource RowTitleText}"/>
+                                <TextBlock Text="{DynamicResource Str_EncryptUploadsDesc}" Style="{StaticResource RowDescText}"/>
+                            </StackPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding TelegramEncryptUploads, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Separator Margin="18,0"/>
+                        <StackPanel Margin="18,16">
+                            <DockPanel Margin="0,0,0,14">
+                                <TextBlock Text="{DynamicResource Str_EffectiveLimitBadge}" Style="{StaticResource RowTitleText}" VerticalAlignment="Center"/>
+                                <Border DockPanel.Dock="Right" Background="{DynamicResource AccentSoftBrush}" CornerRadius="99" Padding="10,4" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding TelegramEffectiveLimitLabel}" FlowDirection="LeftToRight" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                                </Border>
+                            </DockPanel>
+                            <TextBlock Text="{DynamicResource Str_BotTokenLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                            <PasswordBox x:Name="TgTokenBox" Style="{StaticResource ModernPasswordBox}" FlowDirection="LeftToRight" Margin="0,0,0,12"/>
+                            <TextBlock Text="{DynamicResource Str_ChatIdLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                            <TextBox Style="{StaticResource ModernTextBox}" FlowDirection="LeftToRight" Text="{Binding TelegramChatIdInput, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,14"/>
+
+                            <Separator Margin="0,0,0,14"/>
+
+                            <!-- macOS Progressive Disclosure Toggle for 2 GB Local Bot API + API ID / API Hash -->
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="{DynamicResource Str_LargeFileModeTitle}" Style="{StaticResource RowTitleText}" VerticalAlignment="Center"/>
+                                        <!-- Exclamation Help Button (!): shows guide for getting API ID/Hash & enabling Local Bot API -->
+                                        <Button Style="{StaticResource GhostButton}" Padding="4,2" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                Visibility="{Binding TelegramCustomServerEnabled, Converter={StaticResource BoolToVis}}"
+                                                ToolTip="{DynamicResource Str_ApiGuideTooltip}" Click="ToggleApiGuide_Click">
+                                            <c:LucideIcon IconKey="IconAlertCircle" Width="15" Height="15" Foreground="{DynamicResource WarningBrush}"/>
+                                        </Button>
+                                    </StackPanel>
+                                    <TextBlock Text="{DynamicResource Str_LargeFileModeDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}"
+                                          IsChecked="{Binding TelegramCustomServerEnabled, Mode=TwoWay}"
+                                          HorizontalAlignment="Right" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                            </Grid>
+
+                            <StackPanel Visibility="{Binding TelegramCustomServerEnabled, Converter={StaticResource BoolToVis}}" Margin="0,6,0,14">
+                                <!-- Step-by-step Exclamation Guide Callout (visible when Large File Mode is ON; toggled by !) -->
+                                <Border x:Name="ApiGuideCallout" Background="{DynamicResource WarningSoftBrush}"
+                                        BorderBrush="{DynamicResource WarningBrush}" BorderThickness="0.8"
+                                        CornerRadius="10" Padding="14,12" Margin="0,0,0,14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <c:LucideIcon Grid.Column="0" IconKey="IconAlertCircle" Width="17" Height="17"
+                                                      Foreground="{DynamicResource WarningBrush}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{DynamicResource Str_ApiGuideTitle}" FontSize="12.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                                            <TextBlock Text="{DynamicResource Str_ApiGuideStep1}" FontSize="11.5"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,4"/>
+                                            <TextBlock Text="{DynamicResource Str_ApiGuideStep2}" FontSize="11.5"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,10"/>
+                                            <WrapPanel>
+                                                <Button Style="{StaticResource SecondaryButton}" Padding="10,5" Margin="0,0,8,4" FontSize="11.5"
+                                                        Click="OpenMyTelegramOrg_Click">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <c:LucideIcon IconKey="IconGlobe" Width="13" Height="13" Foreground="{DynamicResource AccentBrush}" Margin="0,0,6,0"/>
+                                                        <TextBlock Text="{DynamicResource Str_OpenMyTelegramBtn}"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button Style="{StaticResource SecondaryButton}" Padding="10,5" Margin="0,0,0,4" FontSize="11.5"
+                                                        Click="CopyDockerBotApi_Click">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <c:LucideIcon IconKey="IconCopy" Width="13" Height="13" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,6,0"/>
+                                                        <TextBlock Text="{DynamicResource Str_CopyDockerCmdBtn}"/>
+                                                    </StackPanel>
+                                                </Button>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="14"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource Str_ApiIdLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                                        <TextBox Style="{StaticResource ModernTextBox}" FlowDirection="LeftToRight" Text="{Binding TelegramApiIdInput, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{DynamicResource Str_ApiHashLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                                        <PasswordBox x:Name="TgApiHashBox" Style="{StaticResource ModernPasswordBox}" FlowDirection="LeftToRight"/>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{DynamicResource Str_ApiCredsHint}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                <TextBlock Text="{DynamicResource Str_EndpointUrlLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                                <TextBox Style="{StaticResource ModernTextBox}" FlowDirection="LeftToRight" Text="{Binding TelegramEndpointUrl, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+
+                            <WrapPanel Margin="0,6,0,0">
+                                <Button Content="{DynamicResource Str_SaveSettings}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Click="SaveTelegram_Click"/>
+                                <Button Content="{DynamicResource Str_TestHealth}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8" Command="{Binding TestProviderHealthCommand}" CommandParameter="remote_relay"/>
+                                <Button Content="{DynamicResource Str_ClearCredentials}" Style="{StaticResource DangerButton}" Margin="0,0,0,8" Command="{Binding ClearTelegramCredentialsCommand}"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Automatic Device-Only Bot Linking (Option 1 — Zero Backend) -->
+                <TextBlock Text="{DynamicResource Str_BotLinkingHeader}" Style="{StaticResource GroupHeaderText}" Margin="0,24,0,8"/>
+                <Border Style="{StaticResource SettingsGroup}">
+                    <StackPanel Margin="18,16">
+                        <TextBlock Text="{DynamicResource Str_BotLinkingDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                        <WrapPanel Margin="0,0,0,10">
+                            <Button Style="{StaticResource SecondaryButton}" IsEnabled="{Binding IsPairingBusy, Converter={StaticResource InvBool}}" Click="DiscoverChats_Click" Margin="0,0,8,8">
+                                <StackPanel Orientation="Horizontal">
+                                    <c:LucideIcon IconKey="IconSearch" Width="14" Height="14" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{DynamicResource Str_DiscoverChatsBtn}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+
+                        <StackPanel Visibility="{Binding HasDiscoveredChats, Converter={StaticResource BoolToVis}}" Margin="0,0,0,12">
+                            <TextBlock Text="{DynamicResource Str_DiscoveredChatsLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <ItemsControl ItemsSource="{Binding DiscoveredChats}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding SummaryLabel}"
+                                                FlowDirection="LeftToRight"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Padding="11,6" Margin="0,0,8,8" FontSize="12"
+                                                Command="{Binding DataContext.SelectDiscoveredChatCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <Separator Margin="0,2,0,14"/>
+
+                        <TextBlock Text="{DynamicResource Str_SendKeyToBotTitle}" Style="{StaticResource RowTitleText}" Margin="0,0,0,3"/>
+                        <TextBlock Text="{DynamicResource Str_SendKeyToBotDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" IsEnabled="{Binding IsPairingBusy, Converter={StaticResource InvBool}}" Click="SendKeyToBot_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <c:LucideIcon IconKey="IconSend" Width="14" Height="14" Foreground="{DynamicResource OnAccentBrush}" Margin="0,0,7,0"/>
+                                <TextBlock Text="{DynamicResource Str_SendKeyBtn}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Border Background="{DynamicResource SecondarySurfaceBrush}" CornerRadius="8" Padding="11,8" Margin="0,12,0,0"
+                                Visibility="{Binding PairingStatusText, Converter={StaticResource NullToVis}}">
+                            <TextBlock Text="{Binding PairingStatusText}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Portable Encrypted SQLite + Master Key Backup on Telegram (CVBK01) -->
+                <TextBlock Text="{DynamicResource Str_CloudBackupHeader}" Style="{StaticResource GroupHeaderText}" Margin="0,24,0,8"/>
+                <Border Style="{StaticResource SettingsGroup}">
+                    <StackPanel Margin="18,16">
+                        <TextBlock Text="{DynamicResource Str_CloudBackupDesc}" Style="{StaticResource RowDescText}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding LastRemoteBackupText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,12" TextWrapping="Wrap"/>
+                        <TextBlock Text="{DynamicResource Str_BackupPassphraseLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                        <PasswordBox x:Name="CloudBackupKeyBox" Style="{StaticResource ModernPasswordBox}" FlowDirection="LeftToRight" Margin="0,0,0,12"/>
+                        <WrapPanel>
+                            <Button Style="{StaticResource PrimaryButton}" IsEnabled="{Binding IsPairingBusy, Converter={StaticResource InvBool}}" Click="UploadCloudBackup_Click" Margin="0,0,8,8">
+                                <StackPanel Orientation="Horizontal">
+                                    <c:LucideIcon IconKey="IconUpload" Width="14" Height="14" Foreground="{DynamicResource OnAccentBrush}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{DynamicResource Str_UploadBackupBtn}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource SecondaryButton}" IsEnabled="{Binding IsPairingBusy, Converter={StaticResource InvBool}}" Click="RestoreCloudBackup_Click" Margin="0,0,0,8">
+                                <StackPanel Orientation="Horizontal">
+                                    <c:LucideIcon IconKey="IconDownload" Width="14" Height="14" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{DynamicResource Str_RestoreBackupBtn}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 6. TRANSFERS & BANDWIDTH (Full spacious layout!) -->
+            <StackPanel Visibility="{Binding IsSettingsTransfers, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{DynamicResource Str_TransferBandwidth}" Style="{StaticResource PageTitleText}"/>
+                <TextBlock Text="{DynamicResource Str_TransferBandwidthDesc}" Style="{StaticResource PageSubtitleText}" Margin="0,3,0,22"/>
+                <c:TransferBandwidthSection/>
+            </StackPanel>
+
+            <!-- 7. ABOUT -->
+            <StackPanel Visibility="{Binding IsSettingsAbout, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{DynamicResource Str_AboutTitle}" Style="{StaticResource PageTitleText}"/>
+                <TextBlock Text="{DynamicResource Str_AboutSubtitle}" Style="{StaticResource PageSubtitleText}" Margin="0,3,0,22"/>
+                <Border Style="{StaticResource SettingsGroup}">
+                    <StackPanel Margin="24">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <Image Source="/Assets/Artwork/app_icon.png" Width="64" Height="64" Margin="0,0,18,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="CloudVault Desktop 3.0" FontFamily="{StaticResource AppDisplayFont}" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                                <TextBlock Text="Local-First Encrypted Vault · .NET 10 WPF" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Text="SQLite (WAL, EF Core) · PBKDF2-SHA256 (600,000 iterations) · Windows DPAPI · AES-256-GCM (CVEGCM01) · Local SHA-256 Deduplication · Direct Opt-In Telegram Bot API (ADR-002)."
+                                   FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" LineHeight="19" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

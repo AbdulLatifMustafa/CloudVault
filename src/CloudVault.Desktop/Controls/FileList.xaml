@@ -1,0 +1,73 @@
+<UserControl x:Class="CloudVault.Desktop.Controls.FileList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CloudVault.Desktop.Controls">
+    <Border Style="{StaticResource CardBorder}" Padding="0">
+        <DataGrid ItemsSource="{Binding VisibleItems}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                  Style="{StaticResource ModernDataGrid}"
+                  ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}"
+                  RowStyle="{StaticResource ModernDataGridRow}"
+                  CellStyle="{StaticResource ModernDataGridCell}"
+                  MouseDoubleClick="Grid_DoubleClick">
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="{DynamicResource Str_Download}" Command="{Binding DownloadItemCommand}" CommandParameter="{Binding SelectedItem}"/>
+                    <MenuItem Header="{DynamicResource Str_StreamMediaNowBtn}" Command="{Binding StreamMediaNowCommand}" CommandParameter="{Binding SelectedItem}"/>
+                    <MenuItem Header="{DynamicResource Str_CreateSmartShareBtn}" Command="{Binding CreateSmartShareLinkCommand}" CommandParameter="{Binding SelectedItem}"/>
+                    <MenuItem Header="{DynamicResource Str_ShareViaBot}" Command="{Binding ShareFileViaBotCommand}" CommandParameter="{Binding SelectedItem}"/>
+                    <MenuItem Header="{DynamicResource Str_PreviewAndDetails}" Command="{Binding LoadPreviewCommand}"/>
+                    <MenuItem Header="{DynamicResource Str_ToggleFavorite}" Command="{Binding ToggleFavoriteCommand}" CommandParameter="{Binding SelectedItem}"/>
+                    <MenuItem Header="{DynamicResource Str_Rename}" Command="{Binding PromptRenameCommand}" CommandParameter="{Binding SelectedItem}"/>
+                    <MenuItem Header="Copy SHA-256" Command="{Binding CopyItemLinkCommand}" CommandParameter="{Binding SelectedItem}"/>
+                    <Separator/>
+                    <MenuItem Header="{DynamicResource Str_Delete}" Command="{Binding PromptDeleteCommand}" CommandParameter="{Binding SelectedItem}" Foreground="{DynamicResource DangerBrush}"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="{DynamicResource Str_ColName}" Width="2.4*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="28" Height="28" CornerRadius="7" Margin="0,0,10,0" FlowDirection="LeftToRight"
+                                        Background="{Binding IconAccentHex, Converter={StaticResource HexToSoftBrush}}">
+                                    <c:LucideIcon IconKey="{Binding IconKey}" Width="14" Height="14"
+                                                  Foreground="{Binding IconAccentHex, Converter={StaticResource HexToBrush}}"/>
+                                </Border>
+                                <TextBlock Text="{Binding Name}" FlowDirection="LeftToRight" FontWeight="Medium" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                <c:LucideIcon IconKey="IconStar" Width="12" Height="12" Margin="6,0,0,0"
+                                              Foreground="{DynamicResource WarningBrush}"
+                                              Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVis}}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="{DynamicResource Str_ColType}" Binding="{Binding FileTypeLabel}" Width="*"/>
+                <DataGridTemplateColumn Header="{DynamicResource Str_ColSize}" Width="105">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding FormattedSize}" FlowDirection="LeftToRight" VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="{DynamicResource Str_ColModified}" Width="165">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding FormattedDate}" FlowDirection="LeftToRight" VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="{DynamicResource Str_ColOwner}" Binding="{Binding OwnerLabel}" Width="90"/>
+                <DataGridTemplateColumn Header="{DynamicResource Str_ColStatus}" Width="95">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource SuccessSoftBrush}" CornerRadius="99" Padding="8,2" HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding Status}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Border>
+</UserControl>

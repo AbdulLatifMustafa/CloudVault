@@ -1,0 +1,230 @@
+<UserControl x:Class="CloudVault.Desktop.Controls.TransferBandwidthSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CloudVault.Desktop.Controls"
+             xmlns:m="clr-namespace:CloudVault.Desktop.Models">
+    <!-- Authentic macOS System Settings Grouped Inset Layout (Zero compressed card, zero random colors!) -->
+    <StackPanel>
+        <!-- Upstream Rate-Limit Notice -->
+        <Border Background="{DynamicResource WarningSoftBrush}" CornerRadius="9" Padding="14,10" Margin="0,0,0,16"
+                Visibility="{Binding IsUpstreamRateLimited, Converter={StaticResource BoolToVis}}">
+            <TextBlock Text="{Binding UpstreamRateLimitMessage}" FontSize="12" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Group 1: Mode & Speed Limits -->
+        <TextBlock Text="{DynamicResource Str_AdaptiveMode}" Style="{StaticResource GroupHeaderText}"/>
+        <Border Style="{StaticResource SettingsGroup}" Margin="0,0,0,22">
+            <StackPanel>
+                <!-- Row: Adaptive Mode Segmented Control -->
+                <DockPanel Margin="18,14">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Str_AdaptiveMode}" Style="{StaticResource RowTitleText}"/>
+                        <TextBlock Text="{DynamicResource Str_TransferBandwidthDesc}" Style="{StaticResource RowDescText}"/>
+                    </StackPanel>
+                    <Border DockPanel.Dock="Right" Style="{StaticResource SegmentedTrack}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="{DynamicResource Str_ModePerformance}" Padding="14,6" FontSize="12"
+                                    Command="{Binding SetAdaptiveTransferModeCommand}" CommandParameter="{x:Static m:AdaptiveTransferMode.Performance}">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsModePerformance}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource SegmentedActiveBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button Content="{DynamicResource Str_ModeBalanced}" Padding="14,6" FontSize="12"
+                                    Command="{Binding SetAdaptiveTransferModeCommand}" CommandParameter="{x:Static m:AdaptiveTransferMode.Balanced}">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsModeBalanced}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource SegmentedActiveBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button Content="{DynamicResource Str_ModeBackground}" Padding="14,6" FontSize="12"
+                                    Command="{Binding SetAdaptiveTransferModeCommand}" CommandParameter="{x:Static m:AdaptiveTransferMode.Background}">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsModeBackground}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource SegmentedActiveBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </DockPanel>
+
+                <Separator Margin="18,0"/>
+
+                <!-- Row: Upload Limit -->
+                <StackPanel Margin="18,14">
+                    <DockPanel>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Str_UploadLimit}" Style="{StaticResource RowTitleText}"/>
+                            <TextBlock Text="{Binding EffectiveUploadLimitLabel}" Style="{StaticResource RowDescText}"/>
+                        </StackPanel>
+                        <ComboBox DockPanel.Dock="Right" Style="{StaticResource ModernComboBox}" FlowDirection="LeftToRight"
+                                  Width="190" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  ItemsSource="{Binding SpeedPresets}" SelectedItem="{Binding UploadSpeedPreset, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <StackPanel Visibility="{Binding IsCustomUploadLimit, Converter={StaticResource BoolToVis}}" Margin="0,12,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Slider Grid.Column="0" Style="{StaticResource ModernSlider}" Minimum="64" Maximum="20480"
+                                    Value="{Binding CustomUploadKbps, Mode=TwoWay}" FlowDirection="LeftToRight" Margin="0,0,14,0"/>
+                            <TextBox Grid.Column="1" Style="{StaticResource ModernTextBox}" FlowDirection="LeftToRight"
+                                     Width="92" Padding="8,5" FontSize="12"
+                                     Text="{Binding CustomUploadKbps, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+
+                <Separator Margin="18,0"/>
+
+                <!-- Row: Download Limit -->
+                <StackPanel Margin="18,14">
+                    <DockPanel>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Str_DownloadLimit}" Style="{StaticResource RowTitleText}"/>
+                            <TextBlock Text="{Binding EffectiveDownloadLimitLabel}" Style="{StaticResource RowDescText}"/>
+                        </StackPanel>
+                        <ComboBox DockPanel.Dock="Right" Style="{StaticResource ModernComboBox}" FlowDirection="LeftToRight"
+                                  Width="190" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  ItemsSource="{Binding SpeedPresets}" SelectedItem="{Binding DownloadSpeedPreset, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <StackPanel Visibility="{Binding IsCustomDownloadLimit, Converter={StaticResource BoolToVis}}" Margin="0,12,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Slider Grid.Column="0" Style="{StaticResource ModernSlider}" Minimum="64" Maximum="20480"
+                                    Value="{Binding CustomDownloadKbps, Mode=TwoWay}" FlowDirection="LeftToRight" Margin="0,0,14,0"/>
+                            <TextBox Grid.Column="1" Style="{StaticResource ModernTextBox}" FlowDirection="LeftToRight"
+                                     Width="92" Padding="8,5" FontSize="12"
+                                     Text="{Binding CustomDownloadKbps, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Group 2: Concurrency Sliders (Sleek macOS Capsule Sliders!) -->
+        <TextBlock Text="{DynamicResource Str_Concurrency}" Style="{StaticResource GroupHeaderText}"/>
+        <Border Style="{StaticResource SettingsGroup}" Margin="0,0,0,22">
+            <StackPanel>
+                <Grid Margin="18,13">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="42"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{DynamicResource Str_MaxUploads}" Style="{StaticResource RowTitleText}" VerticalAlignment="Center"/>
+                    <Slider Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="1" Maximum="8" TickFrequency="1" IsSnapToTickEnabled="True"
+                            FlowDirection="LeftToRight" Value="{Binding MaxSimultaneousUploads, Mode=TwoWay}" Margin="16,0"/>
+                    <TextBlock Grid.Column="2" Text="{Binding MaxSimultaneousUploads}" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" FlowDirection="LeftToRight"/>
+                </Grid>
+
+                <Separator Margin="18,0"/>
+
+                <Grid Margin="18,13">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="42"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{DynamicResource Str_MaxDownloads}" Style="{StaticResource RowTitleText}" VerticalAlignment="Center"/>
+                    <Slider Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="1" Maximum="8" TickFrequency="1" IsSnapToTickEnabled="True"
+                            FlowDirection="LeftToRight" Value="{Binding MaxSimultaneousDownloads, Mode=TwoWay}" Margin="16,0"/>
+                    <TextBlock Grid.Column="2" Text="{Binding MaxSimultaneousDownloads}" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" FlowDirection="LeftToRight"/>
+                </Grid>
+
+                <Separator Margin="18,0"/>
+
+                <Grid Margin="18,13">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="42"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{DynamicResource Str_MaxChunks}" Style="{StaticResource RowTitleText}" VerticalAlignment="Center"/>
+                    <Slider Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="1" Maximum="4" TickFrequency="1" IsSnapToTickEnabled="True"
+                            FlowDirection="LeftToRight" Value="{Binding MaxConcurrentChunksPerFile, Mode=TwoWay}" Margin="16,0"/>
+                    <TextBlock Grid.Column="2" Text="{Binding MaxConcurrentChunksPerFile}" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" FlowDirection="LeftToRight"/>
+                </Grid>
+
+                <Separator Margin="18,0"/>
+
+                <Grid Margin="18,13">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="42"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{DynamicResource Str_MaxTotal}" Style="{StaticResource RowTitleText}" VerticalAlignment="Center"/>
+                    <Slider Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="1" Maximum="12" TickFrequency="1" IsSnapToTickEnabled="True"
+                            FlowDirection="LeftToRight" Value="{Binding MaxTotalConcurrentTransfersBw, Mode=TwoWay}" Margin="16,0"/>
+                    <TextBlock Grid.Column="2" Text="{Binding MaxTotalConcurrentTransfersBw}" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" FlowDirection="LeftToRight"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Group 3: Live Monitoring Metrics (Restrained Monochrome macOS Readouts) -->
+        <TextBlock Text="{DynamicResource Str_LiveMetrics}" Style="{StaticResource GroupHeaderText}"/>
+        <Border Style="{StaticResource SettingsGroup}">
+            <UniformGrid Columns="3">
+                <Border BorderBrush="{DynamicResource SeparatorBrush}" BorderThickness="0,0,0,1">
+                    <StackPanel Margin="18,14">
+                        <TextBlock Text="{DynamicResource Str_CurrentUpload}" Style="{StaticResource CaptionText}"/>
+                        <TextBlock Text="{Binding LiveUploadSpeedText}" Style="{StaticResource MetricValueText}" FontSize="18" Margin="0,4,0,0" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="{DynamicResource SeparatorBrush}" BorderThickness="1,0,1,1">
+                    <StackPanel Margin="18,14">
+                        <TextBlock Text="{DynamicResource Str_CurrentDownload}" Style="{StaticResource CaptionText}"/>
+                        <TextBlock Text="{Binding LiveDownloadSpeedText}" Style="{StaticResource MetricValueText}" FontSize="18" Margin="0,4,0,0" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="{DynamicResource SeparatorBrush}" BorderThickness="0,0,0,1">
+                    <StackPanel Margin="18,14">
+                        <TextBlock Text="{DynamicResource Str_AvgSpeed}" Style="{StaticResource CaptionText}"/>
+                        <TextBlock Text="{Binding LiveAverageSpeedText}" Style="{StaticResource MetricValueText}" FontSize="18" Margin="0,4,0,0" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+                <StackPanel Margin="18,14">
+                    <TextBlock Text="{DynamicResource Str_PeakSpeed}" Style="{StaticResource CaptionText}"/>
+                    <TextBlock Text="{Binding LivePeakSpeedText}" Style="{StaticResource MetricValueText}" FontSize="18" Margin="0,4,0,0" HorizontalAlignment="Left"/>
+                </StackPanel>
+                <Border BorderBrush="{DynamicResource SeparatorBrush}" BorderThickness="1,0,1,0">
+                    <StackPanel Margin="18,14">
+                        <TextBlock Text="{DynamicResource Str_TotalTransferred}" Style="{StaticResource CaptionText}"/>
+                        <TextBlock Text="{Binding LiveTotalTransferredText}" Style="{StaticResource MetricValueText}" FontSize="18" Margin="0,4,0,0" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+                <StackPanel Margin="18,14">
+                    <TextBlock Text="{DynamicResource Str_EtaLabel}" Style="{StaticResource CaptionText}"/>
+                    <TextBlock Text="{Binding LiveEtaText}" Style="{StaticResource MetricValueText}" FontSize="18" Margin="0,4,0,0" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </UniformGrid>
+        </Border>
+    </StackPanel>
+</UserControl>

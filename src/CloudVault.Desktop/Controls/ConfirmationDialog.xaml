@@ -1,0 +1,34 @@
+<UserControl x:Class="CloudVault.Desktop.Controls.ConfirmationDialog"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Visibility="{Binding IsConfirmOpen, Converter={StaticResource BoolToVis}}">
+    <Grid Background="{DynamicResource OverlayBackdropBrush}">
+        <Border Background="{DynamicResource ElevatedSurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushTheme}"
+                BorderThickness="1" CornerRadius="14" Padding="24"
+                Width="410" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="{Binding ConfirmTitle}" FontSize="17" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <TextBlock Text="{Binding ConfirmMessage}" FontSize="13"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextWrapping="Wrap" Margin="0,10,0,22" LineHeight="19"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="{DynamicResource Str_Cancel}" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding ConfirmModalCancelCommand}" Margin="0,0,8,0"/>
+                    <Button Content="{Binding ConfirmButtonText}" Command="{Binding ConfirmModalAcceptCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ConfirmIsDanger}" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource DangerBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,18 @@
+<UserControl x:Class="CloudVault.Desktop.Controls.EmptyState"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CloudVault.Desktop.Controls">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
+        <Border Width="60" Height="60" CornerRadius="16" Background="{DynamicResource SecondarySurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushTheme}" BorderThickness="1" HorizontalAlignment="Center" Margin="0,0,0,14">
+            <c:LucideIcon IconKey="{Binding IconKey, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                          Width="26" Height="26" Foreground="{DynamicResource TextMutedBrush}"/>
+        </Border>
+        <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                   HorizontalAlignment="Center"/>
+        <TextBlock Text="{Binding Description, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                   TextAlignment="Center" MaxWidth="360" TextWrapping="Wrap" Margin="0,6,0,0"/>
+    </StackPanel>
+</UserControl>

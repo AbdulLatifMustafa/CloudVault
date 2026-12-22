@@ -1,0 +1,97 @@
+<UserControl x:Class="CloudVault.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CloudVault.Desktop.Controls"
+             xmlns:m="clr-namespace:CloudVault.Desktop.Models">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="32,26">
+        <StackPanel MaxWidth="1200">
+            <!-- Header -->
+            <DockPanel Margin="0,0,0,22">
+                <StackPanel>
+                    <TextBlock Text="{Binding GreetingText}" Style="{StaticResource PageTitleText}" FontSize="24"/>
+                    <TextBlock Text="{DynamicResource Str_DashboardSubtitle}" Style="{StaticResource PageSubtitleText}"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Command="{Binding PickAndUploadFolderCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <c:LucideIcon IconKey="IconFolderPlus" Width="14" Height="14" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,6,0"/>
+                            <TextBlock Text="{DynamicResource Str_UploadFolder}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource PrimaryButton}" Command="{Binding PickAndUploadFilesCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <c:LucideIcon IconKey="IconUpload" Width="14" Height="14" Foreground="{DynamicResource OnAccentBrush}" Margin="0,0,6,0"/>
+                            <TextBlock Text="{DynamicResource Str_UploadFiles}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Storage & Activity Row (Refined Grouped Aesthetic) -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.65*"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <c:StorageOverviewCard Grid.Column="0"/>
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="18">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,12">
+                            <TextBlock Text="{DynamicResource Str_TransferActivity}" Style="{StaticResource SectionTitleText}"/>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding CurrentSpeedLabel}" FlowDirection="LeftToRight"
+                                       FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource Str_ActiveUploads}" Style="{StaticResource CaptionText}"/>
+                                <TextBlock Text="{Binding ActiveUploadsCount}" Style="{StaticResource MetricValueText}" Margin="0,3,0,0" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{DynamicResource Str_ActiveDownloads}" Style="{StaticResource CaptionText}"/>
+                                <TextBlock Text="{Binding ActiveDownloadsCount}" Style="{StaticResource MetricValueText}" Margin="0,3,0,0" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </Grid>
+                        <Button Style="{StaticResource SecondaryButton}" Content="{DynamicResource Str_OpenTransferCenter}" Margin="0,14,0,0"
+                                Command="{Binding NavigateCommand}" CommandParameter="{x:Static m:NavigationSection.Uploads}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Compact 4-Metric Row (Restrained Monochrome Values) -->
+            <UniformGrid Columns="{Binding DashboardStatColumns}" Margin="0,0,0,22">
+                <c:StatCard Label="{DynamicResource Str_TotalFiles}" Value="{Binding TotalFilesCount}" Subtitle="{DynamicResource Str_StoredInWorkspace}" IconKey="IconFile" Margin="0,0,10,0"/>
+                <c:StatCard Label="{DynamicResource Str_RecentUploads}" Value="{Binding RecentUploadsCount}" Subtitle="{DynamicResource Str_CompletedSession}" IconKey="IconUpload" Margin="0,0,10,0"/>
+                <c:StatCard Label="{DynamicResource Str_TotalDownloads}" Value="{Binding TotalDownloadsCount}" Subtitle="{DynamicResource Str_CompletedSession}" IconKey="IconDownload" Margin="0,0,10,0"/>
+                <c:StatCard Label="{DynamicResource Str_DeduplicationSaved}" Value="{Binding DeduplicationSavedLabel}" Subtitle="{DynamicResource Str_LocalScopeNote}" IconKey="IconDatabase"/>
+            </UniformGrid>
+
+            <!-- Recent Files -->
+            <DockPanel Margin="0,0,0,10">
+                <TextBlock Text="{DynamicResource Str_RecentFiles}" Style="{StaticResource SectionTitleText}"/>
+                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" HorizontalAlignment="Right"
+                        Command="{Binding NavigateCommand}" CommandParameter="{x:Static m:NavigationSection.Recent}">
+                    <TextBlock Text="{DynamicResource Str_ViewAll}" Foreground="{DynamicResource AccentBrush}" FontSize="12" FontWeight="Medium"/>
+                </Button>
+            </DockPanel>
+
+            <ItemsControl ItemsSource="{Binding RecentFiles}" Visibility="{Binding RecentFiles.Count, Converter={StaticResource CountToVis}}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate><DataTemplate><c:FileItemCard/></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border Style="{StaticResource SettingsGroup}" Padding="36"
+                    Visibility="{Binding RecentFiles.Count, Converter={StaticResource CountToVis}, ConverterParameter=Invert}">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Source="/Assets/Artwork/empty_vault.png" Width="92" Height="92" Margin="0,0,0,12" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock Text="{DynamicResource Str_EmptyVaultTitle}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Str_EmptyVaultDesc}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextAlignment="Center" MaxWidth="360" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
